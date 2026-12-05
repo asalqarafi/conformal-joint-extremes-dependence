@@ -1,0 +1,60 @@
+\section{Algorithms}\label{sec:algorithm}
+
+\subsection{Boundary-Corrected Split Conformal Prediction}
+
+The expansion suggests lowering the rank by the boundary coefficient. The rank must be an integer, so the rule randomises between two neighbours; this also removes the rounding loss $\alpha-p_m$ of ordinary split conformal prediction.
+
+\begin{algorithm}[H]
+\caption{Boundary-corrected split conformal prediction.}\label{alg:corrected}
+\begin{algorithmic}[1]
+\Require calibration scores $S_1,\dots,S_n$; level $\alpha$; gap $g\ge1$; pilot series $P_1,\dots,P_{n_0}$ independent of the calibration and test data; lag cap $L$; window $h$; bound $K$
+\State $u_t\gets\mathrm{rank}(P_t)/(n_0+1)$ \Comment{empirical survival levels, largest score $\mapsto$ smallest level}
+\State $\mathcal C\gets\{t:\ |u_t-\alpha|\le h\}$
+\For{$k=1,\dots,L$}
+  \State $\widehat c_k\gets\mathrm{mean}\{\1[u_{t+k}\le\alpha]:\ t\in\mathcal C,\ t+k\le n_0\}-\alpha$
+  \State $\widehat b_k\gets\mathrm{mean}\{\1[u_{t-k}\le\alpha]:\ t\in\mathcal C,\ t-k\ge1\}-\alpha$
+\EndFor
+\State $\widehat\kappa\gets\min\{K,\max\{-K,\ \sum_{k=1}^L\widehat c_k+\sum_{k=1}^{g-1}\widehat b_k\}\}$
+\State $x\gets\alpha(n+1)-\widehat\kappa$; \textbf{if} $x<1$ \textbf{return} ``calibration window too short for level $\alpha$''
+\State $j\gets\lfloor x\rfloor$, $\omega\gets x-j$; draw $U\sim\mathrm{Unif}(0,1)$ independently
+\State $\ell^\ast\gets j+1$ if $U<\omega$, else $j$
+\State \Return $\widehat q=$ the $\ell^\ast$-th largest of $S_1,\dots,S_n$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Complexity.} Ranking the pilot costs $O(n_0\log n_0)$ operations, the lag loop $O(L\,|\mathcal C|)=O(Lhn_0)$, and the order statistic $O(n)$ by selection. Memory is $O(n_0+L)$.
+
+\begin{Corollary}[Corrected miss probability]\label{cor:corrected}
+Assume the conclusion of Theorem~\ref{thm:ordered} or Theorem~\ref{thm:overlap} holds uniformly for levels in a compact interval containing $\alpha$ in its interior, and let $\kappa=\Sigma_f(\alpha)+\sum_{k<g}b_k(\alpha)$. Let $\widehat\kappa$ be the truncated estimate of Algorithm~\ref{alg:corrected}, so that $|\widehat\kappa|\le K$ almost surely, and assume that the pilot series and the randomisation $U$ are independent of $(S_1,\dots,S_n,S_{n+g})$ and of each other. Then, for $m$ so large that $\alpha m-K\ge1$, the rule of Algorithm~\ref{alg:corrected} has
+\[
+\P(S_{n+g}>\widehat q)=\alpha+\frac{\kappa-\E\widehat\kappa}{m}+O\Bigl(\frac{\log m}{m^{3/2}}\Bigr).
+\]
+In particular, if $|\kappa|\le K$ and $\widehat\kappa\to\kappa$ in probability as $n_0\to\infty$, then the miss probability is $\alpha+o(1/m)$ when $n_0=n_0(m)\to\infty$.
+\end{Corollary}
+
+\begin{proof}
+Condition on $\widehat\kappa$. For each of the two ranks $j$ and $j+1$, the level $j/m$ (respectively $(j+1)/m$) lies in the compact interval for $m$ large because $|\widehat\kappa|\le K$ by truncation, so the expansion applies with $p_m$ replaced by $j/m$ and the coefficient evaluated at that level, which differs from $\kappa$ by $O(1/m)$. Averaging over $U$ gives $\bigl((1-\omega)j+\omega(j+1)\bigr)/m+\kappa/m=\alpha-\widehat\kappa/m+\kappa/m$ up to the remainder. Independence lets us average over $\widehat\kappa$ afterwards; the remainder is uniform because $\widehat\kappa$ ranges over a bounded set. Without the truncation the statement fails: an estimate equal to $\kappa+m$ with probability $m^{-2}$ converges in mean to $\kappa$, yet makes the mean rank negative on that event.
+\end{proof}
+
+The corollary does not cover an estimate computed from the calibration window itself; the dependence between $\widehat\kappa$ and the threshold would add a term of the same order. Consistency of the local estimator requires $h\to0$, $L\to\infty$ and $Lhn_0\to\infty$ at suitable rates; we do not prove it, and in the experiments the pilot is long enough for the estimation error to be visible but small.
+
+\subsection{Exact Miss Probability for Hidden Markov Scores}\label{sec:exact-alg}
+
+For a given hidden Markov model, $R_n^{(g)}$ can be computed without simulation. Conditioning on the test score $v$, the miss event is $\{C_n(v)\le\ell-1\}$ with $C_n(v)=\#\{t\le n:\ S_t\ge v\}$.
+
+\begin{algorithm}[H]
+\caption{Miss probability of split conformal prediction for hidden Markov scores.}\label{alg:exact}
+\begin{algorithmic}[1]
+\Require $T,\pi$; survival functions $w_s$ and densities $g_s$; $n$, $\ell$, $g$; quadrature nodes and weights $(v_i,\omega_i)_{i\le Q}$
+\For{each node $v_i$ \textbf{in parallel}}
+  \State $A[c,s]\gets\pi_s\bigl((1-w_s(v_i))\1[c=0]+w_s(v_i)\1[c=1]\bigr)$ for $c<\ell$ \Comment{$\P(C_1=c,H_1=s)$}
+  \For{$t=2,\dots,n$}
+    \State $B\gets AT$; \quad $A[c,s]\gets B[c,s](1-w_s(v_i))+B[c-1,s]\,w_s(v_i)$ for $c<\ell$ \Comment{counts $\ge\ell$ are dropped}
+  \EndFor
+  \State $G_i[s]\gets\sum_cA[c,\cdot]\,T^g[\cdot,s]$ \Comment{$\P(C_n(v_i)\le\ell-1,\ H_{n+g}=s)$}
+\EndFor
+\State \Return $\sum_i\omega_i\sum_sG_i[s]\,g_s(v_i)$
+\end{algorithmic}
+\end{algorithm}
+
+The loop costs $O(Qn\ell M^2)$ operations and $O(Q\ell M)$ memory; the only approximation is the quadrature in $v$, whose error we control by refining the nodes until the result is stable to $10^{-12}$. For ordered supports the inner integral is not needed: a forward recursion over the occupation numbers and the state, followed by $\Psi_s(N)=\min\{1,\max\{0,(\ell-\sum_{r>s}N_r)/N_s\}\}$, gives $R_n^{(g)}$ in $O(n^{M}M^2)$ operations, in exact rational arithmetic if desired. Replacing $T^g[\cdot,s]$ by $\pi_s$ gives the miss probability for an independent test point, and two calls with ranks $j$ and $j+1$ give the miss probability of Algorithm~\ref{alg:corrected} with a known coefficient.

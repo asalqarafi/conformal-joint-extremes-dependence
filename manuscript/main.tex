@@ -1,0 +1,67 @@
+%=================================================================
+% Mathematics (MDPI) article
+%=================================================================
+\documentclass[mathematics,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+\makeatletter
+\let\c@algorithm\relax
+\let\thealgorithm\relax
+\makeatother
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{amssymb}
+\usepackage{bm}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+
+\Title{A Second-Order Expansion of Split Conformal Miscoverage under Hidden Markov Dependence, with Application to Joint Extremes}
+\newcommand{\orcidauthorA}{0009-0007-5072-7004}
+\newcommand{\orcidauthorB}{0000-0002-3155-9216}
+\Author{Bassam Almogadwy $^{1,}$*\orcidA{} and Abdulrahman Alqarafi $^{2,}$*\orcidB{}}
+\AuthorNames{Bassam Almogadwy and Abdulrahman Alqarafi}
+\address{%
+$^{1}$ \quad Department of Artificial Intelligence and Data Science, College of Computer Science and Engineering, Taibah University, Madinah 42353, Saudi Arabia; bmogadwi@taibahu.edu.sa\\
+$^{2}$ \quad Department of Information Systems, College of Computer Science and Engineering, Taibah University, Madinah 42353, Saudi Arabia; asalqarafi@taibahu.edu.sa}
+\corres{Correspondence: bmogadwi@taibahu.edu.sa (B.A.); asalqarafi@taibahu.edu.sa (A.A.)}
+
+\abstract{Split conformal prediction miscovers by an unknown amount when the scores are serially dependent, and existing bounds give only its order. We expand the miss probability to second order for hidden Markov scores. With $n$ calibration scores, level $\alpha$ and a test point $g$ steps after the calibration window, the miss probability equals $\lfloor\alpha(n+1)\rfloor/(n+1)+\kappa_g(\alpha)/(n+1)+O(n^{-3/2}\log n)$, uniformly in $g$. The coefficient $\kappa_g$ is the forward boundary sum, the expected excess number of future exceedances of the $\alpha$-quantile seen from a score at the quantile, plus the first $g-1$ backward boundary terms. The proof combines an exact rank identity, a reduction theorem for occupation numbers and a Poisson-binomial difference lemma proved by integration by parts; for ordered emission supports the remainder is $O(n^{-3/2})$. Consequently, the sign of the bias follows the direction of time, a gap between calibration and test increases miscoverage under positive dependence, and the relative excess at small $\alpha$ is bounded under regime switching but unbounded under Gaussian autoregression. A randomised corrected rank has miss probability $\alpha+o(1/n)$ when its coefficient is estimated consistently from an independent pilot series. Exact computations, simulations and joint heat extremes in New York and Boston agree with the theory. All results hold for fixed $\alpha$.}
+\keyword{conformal prediction; time series; hidden Markov model; coverage; second-order expansion; Poisson-binomial distribution; time reversal; joint extremes}
+\MSC{62G15; 60J10; 62M10; 62G32; 60F05}
+
+\begin{document}
+\input{sections/introduction}
+\input{sections/setting}
+\input{sections/theory}
+\input{sections/algorithm}
+\input{sections/numerics}
+\input{sections/application}
+\input{sections/discussion}
+
+\vspace{6pt}
+\authorcontributions{Conceptualization, B.A. and A.A.; methodology, B.A. and A.A.; software, B.A. and A.A.; validation, B.A. and A.A.; formal analysis, B.A. and A.A.; investigation, B.A. and A.A.; writing---original draft preparation, B.A. and A.A.; writing---review and editing, B.A. and A.A. Both authors contributed equally to this work. All authors have read and agreed to the published version of the manuscript.}
+\funding{This research received no external funding.}
+\institutionalreview{Not applicable.}
+\informedconsent{Not applicable.}
+\dataavailability{The daily maximum temperature records are public and were obtained from the Global Historical Climatology Network--Daily of the NOAA National Centers for Environmental Information (\url{https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/}, stations USW00094728 and USW00014739). The code that downloads these records and checks their SHA-256 digests, and the code and results that produce every number, table and figure of this article, are openly available at \url{https://github.com/asalqarafi/conformal-joint-extremes-dependence}.}
+\acknowledgments{During the preparation of this work, the authors used Claude (Anthropic) and ChatGPT (OpenAI) to assist with orchestration of the computations, code and drafting of the text. The authors checked every proof and every computation and take full responsibility for the content of this publication.}
+\conflictsofinterest{The authors declare no conflicts of interest.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\bibliography{references}
+\PublishersNote{}
+\end{adjustwidth}
+\end{document}

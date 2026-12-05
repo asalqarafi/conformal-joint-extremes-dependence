@@ -1,0 +1,20 @@
+\section{Setting and Notation}\label{sec:setting}
+
+\paragraph{Split conformal prediction.} Let $(S_t)_{t\in\mathbb Z}$ be a strictly stationary sequence of real nonconformity scores with continuous marginal distribution function $F$ and survival function $\overline F=1-F$. For a joint extreme event of a vector $X_t\in\mathbb R^d$, a typical score is $S_t=\max_j z_{j,t}$ or $S_t=\min_j z_{j,t}$, where $z_{j,t}$ are standardised components; the prediction region $\{x:\,s(x)\le\widehat q\}$ then covers the joint event $\{s(X_t)>\widehat q\}$ in its complement. The scores $S_1,\dots,S_n$ form the calibration window, the test score is $S_{n+g}$ with gap $g\ge1$, and
+\[
+m=n+1,\qquad \ell=\lfloor\alpha m\rfloor,\qquad p_m=\ell/m .
+\]
+The calibrated threshold $\widehat q$ is the $\ell$-th largest calibration score, and a miss is the event $\{S_{n+g}>\widehat q\}$. Its probability $R_n^{(g)}$, the miscoverage, is called the miss probability below. Since $F$ is continuous, ties have probability zero and
+\begin{equation}\label{eq:miss}
+R_n^{(g)}=\P\Bigl(\sum_{t=1}^n\1\{S_t>S_{n+g}\}\le \ell-1\Bigr).
+\end{equation}
+The event depends on the scores only through their ranks, so $R_n^{(g)}$ is invariant under strictly increasing transformations of the score. For exchangeable scores, $R_n^{(g)}=p_m$.
+
+\paragraph{Boundary terms.} Let $q_\alpha$ be the upper $\alpha$-quantile, $\overline F(q_\alpha)=\alpha$. When the conditional laws below are defined, put
+\begin{align}
+c_k(\alpha)&=\P(S_k>q_\alpha\mid S_0=q_\alpha)-\alpha, & \Sigma_f(\alpha)&=\sum_{k\ge1}c_k(\alpha),\label{eq:forward}\\
+b_k(\alpha)&=\P(S_{-k}>q_\alpha\mid S_0=q_\alpha)-\alpha, & \Sigma_b(\alpha)&=\sum_{k\ge1}b_k(\alpha).\label{eq:backward}
+\end{align}
+The forward sum $\Sigma_f$ counts the excess future exceedances seen from a score on the threshold, and $\Sigma_b$ counts the excess past ones. For a time-reversible sequence $c_k=b_k$.
+
+\paragraph{Hidden Markov scores.} The theory is developed for a stationary Markov chain $(H_t)$ on $\{1,\dots,M\}$ with transition matrix $T$ and invariant law $\pi>0$, and scores that are conditionally independent given $(H_t)$ with continuous laws $G_s$ when $H_t=s$; $w_s(v)=\P(S_t>v\mid H_t=s)$ and $g_s$ denotes the density of $G_s$ when it exists. Write $\Pi=\mathbf 1\pi^\top$, $Z_T=(I-T+\Pi)^{-1}$ for the fundamental matrix~\cite{levin2017}, and $\widetilde T=D_\pi^{-1}T^\top D_\pi$ for the time reversal, where $D_\pi=\mathrm{diag}(\pi)$. The chain satisfies a Doeblin condition with constant $\eta\in(0,1]$ if $T_{ij}\ge\eta\pi_j$ for all $i,j$; then every row of $T^k$ is within $\lambda^k$ of $\pi$ in total variation, with $\lambda=1-\eta$. Regime-switching volatility models are of this form.

@@ -1,0 +1,167 @@
+\begin{thebibliography}{999}
+
+\bibitem[Vovk et~al.(2005)Vovk, Gammerman, and Shafer]{vovk2005}
+Vovk, V.; Gammerman, A.; Shafer, G.
+\newblock {\em Algorithmic Learning in a Random World}; Springer: New York, NY,
+  USA,  2005.
+\newblock {\url{https://doi.org/10.1007/b106715}}.
+
+\bibitem[Papadopoulos et~al.(2002)Papadopoulos, Proedrou, Vovk, and
+  Gammerman]{papadopoulos2002}
+Papadopoulos, H.; Proedrou, K.; Vovk, V.; Gammerman, A.
+\newblock Inductive Confidence Machines for Regression. In {\em Machine
+  Learning: ECML 2002}; Springer: Berlin/Heidelberg, Germany,  2002; Vol. 2430,
+  {\em Lecture Notes in Computer Science}, pp. 345--356.
+\newblock {\url{https://doi.org/10.1007/3-540-36755-1_29}}.
+
+\bibitem[Lei et~al.(2018)Lei, G'Sell, Rinaldo, Tibshirani, and
+  Wasserman]{lei2018}
+Lei, J.; G'Sell, M.; Rinaldo, A.; Tibshirani, R.J.; Wasserman, L.
+\newblock Distribution-Free Predictive Inference for Regression.
+\newblock {\em J. Am. Stat. Assoc.} {\bf 2018}, {\em 113},~1094--1111.
+\newblock {\url{https://doi.org/10.1080/01621459.2017.1307116}}.
+
+\bibitem[Barber et~al.(2023)Barber, Cand{\`e}s, Ramdas, and
+  Tibshirani]{barber2023}
+Barber, R.F.; Cand{\`e}s, E.J.; Ramdas, A.; Tibshirani, R.J.
+\newblock Conformal Prediction beyond Exchangeability.
+\newblock {\em Ann. Stat.} {\bf 2023}, {\em 51},~816--845.
+\newblock {\url{https://doi.org/10.1214/23-AOS2276}}.
+
+\bibitem[Oliveira et~al.(2024)Oliveira, Orenstein, Ramos, and
+  Romano]{oliveira2024}
+Oliveira, R.I.; Orenstein, P.; Ramos, T.; Romano, J.V.
+\newblock Split Conformal Prediction and Non-Exchangeable Data.
+\newblock {\em J. Mach. Learn. Res.} {\bf 2024}, {\em 25}.
+\newblock arXiv:2203.15885.
+
+\bibitem[Zheng and Proutiere(2024)]{zheng2024}
+Zheng, F.; Proutiere, A.
+\newblock Conformal Predictions under {M}arkovian Data,  2024.
+\newblock arXiv:2407.15277.
+
+\bibitem[Barber and Pananjady(2025)]{barber2025}
+Barber, R.F.; Pananjady, A.
+\newblock Predictive Inference for Time Series: Why Is Split Conformal
+  Effective Despite Temporal Dependence?,  2025.
+\newblock arXiv:2510.02471.
+
+\bibitem[Zhai et~al.(2026)Zhai, Cheng, and Wu]{zhai2026}
+Zhai, P.S.; Cheng, M.; Wu, W.B.
+\newblock Conformal Coverage of Time Series: Validity and Inference,  2026.
+\newblock arXiv:2609.33868.
+
+\bibitem[Ramos et~al.(2026)Ramos, Graziadei, and Cabezas]{ramos2026}
+Ramos, T.R.; Graziadei, H.; Cabezas, L.M.C.
+\newblock Conformal Prediction via Transported Beta Laws.
+\newblock {\em Proc. Mach. Learn. Res.} {\bf 2026}, {\em 329},~133--168.
+\newblock arXiv:2605.19024.
+
+\bibitem[Chernozhukov et~al.(2018)Chernozhukov, W{\"u}thrich, and
+  Zhu]{chernozhukov2018}
+Chernozhukov, V.; W{\"u}thrich, K.; Zhu, Y.
+\newblock Exact and Robust Conformal Inference Methods for Predictive Machine
+  Learning with Dependent Data.
+\newblock In Proceedings of the Proceedings of the 31st Conference on Learning
+  Theory,  2018, Vol.~75, {\em Proceedings of Machine Learning Research}, pp.
+  732--749.
+\newblock arXiv:1802.06300.
+
+\bibitem[Xu and Xie(2020)]{xu2020}
+Xu, C.; Xie, Y.
+\newblock Conformal Prediction for Time Series,  2020.
+\newblock arXiv:2010.09107.
+
+\bibitem[Gibbs and Cand{\`e}s(2021)]{gibbs2021}
+Gibbs, I.; Cand{\`e}s, E.
+\newblock Adaptive Conformal Inference under Distribution Shift,  2021.
+\newblock arXiv:2106.00170.
+
+\bibitem[Halkiewicz(2026)]{halkiewicz2026}
+Halkiewicz, S.M.S.
+\newblock Rolling-Origin Conformal Prediction under Local Stationarity and Weak
+  Dependence,  2026.
+\newblock arXiv:2605.08422.
+
+\bibitem[Pasche et~al.(2026)Pasche, Lam, and Engelke]{pasche2026}
+Pasche, O.C.; Lam, H.; Engelke, S.
+\newblock Extreme Conformal Prediction: Reliable Intervals for High-Impact
+  Events.
+\newblock {\em Extremes} {\bf 2026}, {\em 29},~129--155.
+\newblock {\url{https://doi.org/10.1007/s10687-026-00536-9}}.
+
+\bibitem[Wu(2005)]{wu2005}
+Wu, W.B.
+\newblock On the {B}ahadur Representation of Sample Quantiles for Dependent
+  Sequences.
+\newblock {\em Ann. Stat.} {\bf 2005}, {\em 33},~1934--1963.
+\newblock {\url{https://doi.org/10.1214/009053605000000291}}.
+
+\bibitem[Lahiri and Sun(2009)]{lahiri2009}
+Lahiri, S.N.; Sun, S.
+\newblock A {B}erry--{E}sseen Theorem for Sample Quantiles under Weak
+  Dependence.
+\newblock {\em Ann. Appl. Probab.} {\bf 2009}, {\em 19},~108--126.
+\newblock {\url{https://doi.org/10.1214/08-AAP533}}.
+
+\bibitem[Levin and Peres(2017)]{levin2017}
+Levin, D.A.; Peres, Y.
+\newblock {\em Markov Chains and Mixing Times}, 2nd ed.; American Mathematical
+  Society: Providence, RI, USA,  2017.
+\newblock {\url{https://doi.org/10.1090/mbk/107}}.
+
+\bibitem[Azuma(1967)]{azuma1967}
+Azuma, K.
+\newblock Weighted Sums of Certain Dependent Random Variables.
+\newblock {\em Tohoku Math. J.} {\bf 1967}, {\em 19},~357--367.
+\newblock {\url{https://doi.org/10.2748/tmj/1178243286}}.
+
+\bibitem[Le{\'o}n and Perron(2004)]{leon2004}
+Le{\'o}n, C.A.; Perron, F.
+\newblock Optimal {H}oeffding Bounds for Discrete Reversible {M}arkov Chains.
+\newblock {\em Ann. Appl. Probab.} {\bf 2004}, {\em 14},~958--970.
+\newblock {\url{https://doi.org/10.1214/105051604000000170}}.
+
+\bibitem[Jongpreechaharn et~al.(2024)Jongpreechaharn, Sridusitluk, and
+  Neammanee]{jongpreechaharn2024}
+Jongpreechaharn, S.; Sridusitluk, C.; Neammanee, K.
+\newblock A Refinement of a Local Limit Theorem for a {P}oisson Binomial Random
+  Variable.
+\newblock {\em ScienceAsia} {\bf 2024}, {\em 50}.
+\newblock {\url{https://doi.org/10.2306/scienceasia1513-1874.2024.034}}.
+
+\bibitem[Auld and Neammanee(2024)]{auld2024}
+Auld, G.; Neammanee, K.
+\newblock A Nonuniform Local Limit Theorem for {P}oisson Binomial Random
+  Variables via {S}tein's Method.
+\newblock {\em J. Inequal. Appl.} {\bf 2024}, {\em 2024}.
+\newblock {\url{https://doi.org/10.1186/s13660-024-03087-4}}.
+
+\bibitem[Hoeffding(1963)]{hoeffding1963}
+Hoeffding, W.
+\newblock Probability Inequalities for Sums of Bounded Random Variables.
+\newblock {\em J. Am. Stat. Assoc.} {\bf 1963}, {\em 58},~13--30.
+\newblock {\url{https://doi.org/10.1080/01621459.1963.10500830}}.
+
+\bibitem[Petrov(1975)]{petrov1975}
+Petrov, V.V.
+\newblock {\em Sums of Independent Random Variables}; Springer:
+  Berlin/Heidelberg, Germany,  1975.
+\newblock {\url{https://doi.org/10.1007/978-3-642-65809-9}}.
+
+\bibitem[Leadbetter et~al.(1983)Leadbetter, Lindgren, and
+  Rootz{\'e}n]{leadbetter1983}
+Leadbetter, M.R.; Lindgren, G.; Rootz{\'e}n, H.
+\newblock {\em Extremes and Related Properties of Random Sequences and
+  Processes}; Springer Series in Statistics, Springer: New York, NY, USA,
+  1983.
+\newblock {\url{https://doi.org/10.1007/978-1-4612-5449-2}}.
+
+\bibitem[Menne et~al.(2012)Menne, Durre, Vose, Gleason, and Houston]{menne2012}
+Menne, M.J.; Durre, I.; Vose, R.S.; Gleason, B.E.; Houston, T.G.
+\newblock An Overview of the Global Historical Climatology Network-Daily
+  Database.
+\newblock {\em J. Atmos. Ocean. Technol.} {\bf 2012}, {\em 29},~897--910.
+\newblock {\url{https://doi.org/10.1175/JTECH-D-11-00103.1}}.
+
+\end{thebibliography}

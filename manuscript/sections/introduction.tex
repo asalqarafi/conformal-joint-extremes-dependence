@@ -1,0 +1,30 @@
+\section{Introduction}\label{sec:intro}
+
+Split conformal prediction calibrates a threshold on held-out nonconformity scores and declares a miss when the score of a new observation exceeds it~\cite{vovk2005,papadopoulos2002,lei2018}. If the calibration scores and the test score are exchangeable and $\ell=\lfloor\alpha(n+1)\rfloor$, the miss probability is exactly $\ell/(n+1)\le\alpha$. Time series violate exchangeability. Persistent volatility, heat waves and floods make extreme scores arrive in clusters, and the score of the test point is correlated with the most recent calibration scores.
+
+Several recent results bound the resulting loss of coverage. General bounds for non-exchangeable data are given in~\cite{barber2023,oliveira2024}. Markov data are treated in~\cite{zheng2024}. Barber and Pananjady~\cite{barber2025} prove that the loss is at most $\min_\tau\{\tau/n+2\beta(\tau)\}$ under $\beta$-mixing and that this order cannot be improved over that class. Zhai, Cheng and Wu~\cite{zhai2026} give non-asymptotic bounds and a central limit theorem for the realised coverage. Ramos, Graziadei and Cabezas~\cite{ramos2026} use the long-run variance of the exceedance indicator in a Wasserstein bound of order $n^{-1/2}$. Methods that restore validity under dependence by permutation schemes, online updating or rolling windows are developed in~\cite{chernozhukov2018,xu2020,gibbs2021,halkiewicz2026}, and the coverage of rare events is addressed by extreme-value methods in~\cite{pasche2026}. The behaviour of sample quantiles of dependent sequences, which underlies split conformal prediction, is described by Bahadur representations and Berry--Esseen bounds~\cite{wu2005,lahiri2009}.
+
+These bounds are unsigned: they do not say whether dependence makes split conformal prediction anti-conservative or conservative, by how much, or how the answer depends on the position of the test point. Barber and Pananjady conjecture, for a moving-average example, that the loss is proportional to the memory divided by $n$~\cite[Section~1.2]{barber2025}.
+
+This paper computes the loss to second order. For a stationary score sequence, write $q_\alpha$ for the upper $\alpha$-quantile of the score and define the forward boundary sum
+\[
+\Sigma_f(\alpha)=\sum_{k\ge1}\bigl[\P(S_k>q_\alpha\mid S_0=q_\alpha)-\alpha\bigr],
+\]
+the expected excess number of future exceedances of $q_\alpha$ when the current score sits exactly at the threshold. Our main statement is the expansion
+\begin{equation}\label{eq:intro-main}
+\P(\text{miss})=\frac{\ell}{n+1}+\frac{\Sigma_f(\alpha)}{n+1}+r_n,\qquad r_n=O(n^{-3/2}\log n),
+\end{equation}
+for a test point adjacent to the calibration window and hidden Markov scores at a fixed level $\alpha$. If the test point is $g$ steps after the last calibration point, the coefficient gains the first $g-1$ terms of the backward boundary sum; for an independent test point it becomes $\Sigma_f+\Sigma_b$.
+
+The contributions are as follows.
+\begin{enumerate}
+\item An exact rank identity (Lemma~\ref{lem:rank-identity}) writes the excess miss probability as the covariance between the conditional rank probability of a point and the contrast between the test position and the average position. Exchangeable positions give zero; the excess is a boundary effect.
+\item For hidden Markov scores whose emission laws have ordered disjoint supports, Theorem~\ref{thm:ordered} proves~\eqref{eq:intro-main} with an explicit remainder constant, uniformly in the gap. For overlapping emission laws with twice differentiable densities, Theorem~\ref{thm:overlap} proves it with remainder $O(n^{-3/2}\log n)$. Both rest on a reduction theorem (Theorem~\ref{thm:reduction}) that turns a bound on the transfer differences of the conditional rank probabilities into the expansion, and on a lemma (Lemma~\ref{lem:first-diff}) that bounds these differences for Poisson-binomial counts by integration by parts and elementary Fourier bounds.
+\item Consequences (Section~\ref{sec:consequences}): the sign of the bias is fixed by the forward direction of time, and a non-reversible chain and its time reversal can have biases of opposite sign although they have the same long-run variance of every exceedance indicator; under positive boundary dependence a gap between calibration and test, often inserted to weaken dependence, increases the miss probability; for a reversible chain the adjacent test point removes exactly half of the first-order bias of the calibration quantile.
+\item Extreme levels (Section~\ref{sec:extremes}): if one hidden state dominates the upper tail, $\Sigma_f(\alpha)/\alpha$ converges to an explicit entry of the fundamental matrix, so the first-order relative excess is a constant times $1/(n\alpha)$; for a Gaussian autoregression $\Sigma_f(\alpha)/\alpha\to\infty$. The expansion itself is proved for fixed $\alpha$ only.
+\item A boundary-corrected split conformal rule (Algorithm~\ref{alg:corrected}) randomises between two adjacent ranks with mean $\alpha(n+1)-\widehat\kappa_g$, where $\widehat\kappa_g$ estimates the coefficient for gap $g$ from a pilot series of length $n_0$; it costs $O(n_0\log n_0+Lhn_0+n)$ operations and attains miss probability $\alpha+o(1/n)$ when the pilot is independent and the estimate is consistent (Corollary~\ref{cor:corrected}). For a specified hidden Markov model, a second algorithm computes the miss probability exactly.
+\end{enumerate}
+
+Exact dynamic-programming computations for hidden Markov models, Monte Carlo experiments for Gaussian vector autoregressions and a case study of joint extreme daily maximum temperatures in New York and Boston (1940--2025) support the theory. The code that produces every number and figure is openly available at \url{https://github.com/asalqarafi/conformal-joint-extremes-dependence}.
+
+Section~\ref{sec:setting} fixes the setting. Section~\ref{sec:theory} states and proves the expansion. Section~\ref{sec:algorithm} gives the corrected rule and the exact algorithm. Sections~\ref{sec:numerics} and~\ref{sec:application} contain the numerical evidence and the case study, and Section~\ref{sec:discussion} discusses limitations.

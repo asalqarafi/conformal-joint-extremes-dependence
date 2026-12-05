@@ -1,0 +1,8 @@
+{"pst": 0.99, "n": 2000, "alpha": 0.005, "l": 10, "fail_lower": 0.005116981480833904, "fail_upper": 0.005151451247193771, "note": "surv_max interpolated from 2001-pt table (not interval arithmetic)"}
+{"pst": 0.99, "n": 2000, "alpha": 0.01, "l": 20, "fail_lower": 0.010236939465197782, "fail_upper": 0.010299882597906223, "note": "surv_max interpolated from 2001-pt table (not interval arithmetic)"}
+{"pst": 0.99, "n": 2000, "alpha": 0.05, "l": 100, "fail_lower": 0.05120757502927184, "fail_upper": 0.051437598061285936, "note": "surv_max interpolated from 2001-pt table (not interval arithmetic)"}
+{"pst": 0.999, "n": 10000, "alpha": 0.005, "l": 50, "fail_lower": 0.005306974423489857, "fail_upper": 0.005342520367399049, "note": "surv_max interpolated from 2001-pt table (not interval arithmetic)"}
+{"pst": 0.999, "n": 10000, "alpha": 0.01, "l": 100, "fail_lower": 0.010612376669637992, "fail_upper": 0.010676996020579527, "note": "surv_max interpolated from 2001-pt table (not interval arithmetic)"}
+{"pst": 0.999, "n": 2000, "alpha": 0.005, "l": 10, "fail_lower": 0.007367660843167287, "fail_upper": 0.0074165713630308765, "note": "surv_max interpolated from 2001-pt table (not interval arithmetic)"}
+{"pst": 0.999, "n": 2000, "alpha": 0.01, "l": 20, "fail_lower": 0.013932378604265582, "fail_upper": 0.014018968185696479, "note": "surv_max interpolated from 2001-pt table (not interval arithmetic)"}
+{"pst": 0.999, "n": 2000, "alpha": 0.05, "l": 100, "fail_lower": 0.059626362085133736, "fail_upper": 0.059938800373916384, "note": "surv_max interpolated from 2001-pt table (not interval arithmetic)"}

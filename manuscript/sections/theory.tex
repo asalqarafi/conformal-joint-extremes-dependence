@@ -1,0 +1,287 @@
+\section{Second-Order Expansion of the Miss Probability}\label{sec:theory}
+
+Throughout this section the scores are hidden Markov as in Section~\ref{sec:setting}, the chain satisfies the Doeblin condition with constant $\eta$, and $\lambda=1-\eta$. The compared positions are $J=\{1,\dots,n\}\cup\{\tau\}$ with $\tau=n+g$, so $|J|=m$.
+
+\subsection{An Exact Rank Identity}
+
+Let $N_s=\#\{t\in J:\ H_t=s\}$ be the occupation numbers of the compared positions and $N=(N_1,\dots,N_M)$. Given the hidden path, the scores in a fixed state are independent and identically distributed, so the probability that a given position in state $s$ is among the $\ell$ largest of the $m$ compared scores depends on the path only through $N$. Call it $\Psi_s(N)$. Explicitly,
+\begin{equation}\label{eq:Psi}
+\Psi_s(N)=\int \P\Bigl(\sum_{r}\mathrm{Bin}\bigl(N_r-\1\{r=s\},\,w_r(v)\bigr)\le \ell-1\Bigr)\,dG_s(v),
+\end{equation}
+with independent binomial variables. Define the contrast between the test position and the average position,
+\[
+D_s=\1\{H_\tau=s\}-\frac{N_s}{m},\qquad \E D_s=0 .
+\]
+
+\begin{Lemma}[Rank identity]\label{lem:rank-identity}
+For every $n$, $g\ge1$ and $\ell\in\{1,\dots,m\}$,
+\[
+R_n^{(g)}-p_m=\sum_{s=1}^M\E\bigl[\Psi_s(N)\,D_s\bigr].
+\]
+\end{Lemma}
+
+\begin{proof}
+A miss means that the test score is among the $\ell$ largest of the $m$ compared scores. Conditionally on the path, exactly $\ell$ positions are among the $\ell$ largest, so $\sum_sN_s\Psi_s(N)=\ell$, that is, $p_m=\E\sum_s(N_s/m)\Psi_s(N)$. The test position is in state $H_\tau$, so $R_n^{(g)}=\E\sum_s\1\{H_\tau=s\}\Psi_s(N)$. Subtract. The mean of $D_s$ vanishes by stationarity.
+\end{proof}
+
+If the positions were exchangeable, the joint law of $(H_t,N)$ would not depend on $t\in J$ and the right-hand side would vanish. The excess miss probability is therefore a boundary effect: it measures how the state of the last compared position covaries with the occupation numbers.
+
+\subsection{Moments of the Occupation Numbers}
+
+Write $h_s(i)=\1\{i=s\}-\pi_s$, $Z_s=N_s-m\pi_s=\sum_{t\in J}h_s(H_t)$, and
+\[
+\Gamma_{rs}(k)=\mathrm{Cov}\bigl(\1\{H_0=r\},\1\{H_k=s\}\bigr)=\pi_r\bigl((T^k)_{rs}-\pi_s\bigr),\qquad k\ge0 .
+\]
+The Doeblin condition gives $\|T^kh_s\|_\infty\le\lambda^k$. The reversed chain $\widetilde T$ satisfies $\widetilde T_{ij}=\pi_jT_{ji}/\pi_i\ge\eta\pi_j$, so also $\|\widetilde T^kh_s\|_\infty\le\lambda^k$ and $|\Gamma_{rs}(k)|\le\lambda^k$.
+
+\begin{Lemma}[Boundary covariance]\label{lem:cov}
+For all $r,s$, all $g\ge1$ and all $n$,
+\[
+\E[Z_rD_s]=-\sum_{k\ge1}\Gamma_{sr}(k)-\sum_{k=1}^{g-1}\Gamma_{rs}(k)+e_{r,s},\qquad |e_{r,s}|\le\frac{K_{\mathrm{cov}}}{m},
+\]
+with $K_{\mathrm{cov}}=2\lambda(1-\lambda)^{-2}+4\lambda(1-\lambda)^{-1}+2\lambda(2-\lambda)(1-\lambda)^{-3}$, independent of $g$.
+\end{Lemma}
+
+\begin{proof}
+Since $D_s=h_s(H_\tau)-Z_s/m$,
+\[
+\E[Z_rh_s(H_\tau)]=\sum_{t\in J}\Gamma_{rs}(\tau-t)=\Gamma_{rs}(0)+\sum_{k=g}^{n+g-1}\Gamma_{rs}(k),
+\]
+because every calibration position precedes $\tau$. For two positions $t<u$ in $J$, $\mathrm{Cov}(\1\{H_t=r\},\1\{H_u=s\})=\Gamma_{rs}(u-t)$, and for $t>u$ it is $\Gamma_{sr}(t-u)$. Hence
+\[
+\frac1m\E[Z_rZ_s]=\Gamma_{rs}(0)+\sum_{k\ge1}\bigl[\Gamma_{rs}(k)+\Gamma_{sr}(k)\bigr]-\frac1m\epsilon_{r,s},
+\]
+where $\epsilon_{r,s}$ collects the missing pairs at the two ends of the calibration block and across the gap. Subtracting the two displays cancels the lag-zero terms and leaves the stated main part, the tail $-\sum_{k\ge n+g}\Gamma_{rs}(k)$ and $\epsilon_{r,s}/m$. Bounding $|\Gamma|\le\lambda^k$ and summing the geometric series in each group gives $|e_{r,s}|\le K_{\mathrm{cov}}/m$; no bound uses the length of the gap.
+\end{proof}
+
+\begin{Lemma}[Orientated triple moments]\label{lem:triple}
+For times $t_1\le t_2\le t_3$ and states $r,s,u$, $|\E[h_r(H_{t_1})h_s(H_{t_2})h_u(H_{t_3})]|\le\lambda^{t_3-t_1}$. Consequently $|\E[Z_rZ_uD_s]|\le L_\lambda:=(1+\lambda)(1-\lambda)^{-2}+6(1-\lambda)^{-2}$ for all $g$.
+\end{Lemma}
+
+\begin{proof}
+The past and the future of a Markov chain are conditionally independent given the present, so
+\[
+\E[h_r(H_{t_1})h_s(H_{t_2})h_u(H_{t_3})]=\E\bigl[(\widetilde T^{\,t_2-t_1}h_r)(H_{t_2})\,h_s(H_{t_2})\,(T^{t_3-t_2}h_u)(H_{t_2})\bigr],
+\]
+which is at most $\lambda^{t_2-t_1}\lambda^{t_3-t_2}$ in absolute value because $|h_s|\le1$. For the consequence, $\E[Z_rZ_uh_s(H_\tau)]$ is a sum over $i,j\in J$ whose terms are bounded by $\lambda^{\tau-\min(i,j)}$; there are at most $2d+1$ pairs with $\tau-\min(i,j)=d$, so the sum is at most $(1+\lambda)(1-\lambda)^{-2}$. Similarly $|\E[Z_rZ_uZ_s]|\le 6m\sum_{d\ge0}(d+1)\lambda^d=6m(1-\lambda)^{-2}$, and $D_s=h_s(H_\tau)-Z_s/m$.
+\end{proof}
+
+\begin{Lemma}[Concentration]\label{lem:conc}
+For $x>0$, $\P(|Z_s|\ge x+2/\eta+1)\le 2\exp\{-\eta^2x^2/(8m)\}$. In particular $\E|Z_s|^3\le K_3m^{3/2}$ with $K_3$ depending only on $\eta$, and $\P(\max_s|Z_s|>\delta m)\le 2M\exp\{-c_\delta m\}$ for $m\ge m_\delta$, where $c_\delta=\eta^2\delta^2/32$.
+\end{Lemma}
+
+\begin{proof}
+The Poisson solution $u_s=\sum_{j\ge0}T^jh_s$ satisfies $(I-T)u_s=h_s$ and $\|u_s\|_\infty\le\sum_j\lambda^j=1/\eta$. Then
+$\sum_{t=1}^nh_s(H_t)=u_s(H_1)-(Tu_s)(H_n)+\sum_{t=2}^n[u_s(H_t)-(Tu_s)(H_{t-1})]$, a martingale with increments bounded by $2/\eta$ plus a remainder bounded by $2/\eta$. The test position adds at most one. The Azuma--Hoeffding inequality~\cite{azuma1967} gives the tail bound, and integrating it gives the third moment. Sharper Hoeffding bounds for Markov chains are available~\cite{leon2004}; we need only the order.
+\end{proof}
+
+\subsection{A Reduction Theorem}
+
+The following condition separates the probabilistic part of the argument (Lemmas~\ref{lem:cov}--\ref{lem:conc}) from the analysis of the conditional rank probabilities $\Psi_s$.
+
+\begin{Definition}[Regularity]\label{def:R}
+Let $\delta>0$ and $G_m=\{N:\ \max_s|N_s-m\pi_s|\le\delta m\}$. The family $\Psi$ is \emph{regular with rate $\varepsilon_m$} if there are functions $\psi_s$, three times continuously differentiable on $U_\delta=\{x:\ \max_s|x_s-\pi_s|\le\delta\}$ with derivatives bounded by $C_\psi$ uniformly in $m$, and with $\sup_{x\in U_\delta}|\psi_s(x)|\le C_\psi$, such that $\rho_s(N)=\Psi_s(N)-\psi_s(N/m)$ satisfies
+\[
+|\rho_s(N+e_r-e_u)-\rho_s(N)|\le C_R\,\varepsilon_m\,m^{-2}
+\]
+whenever $N$ and $N+e_r-e_u$ lie in $G_m$.
+\end{Definition}
+
+\begin{Theorem}[Reduction]\label{thm:reduction}
+Assume the Doeblin condition and regularity with rate $\varepsilon_m\ge1$. Then, uniformly in $g\ge1$,
+\[
+R_n^{(g)}=p_m+\frac1m\sum_{r,s}\partial_r\psi_s(\pi)\Bigl[-\sum_{k\ge1}\Gamma_{sr}(k)-\sum_{k=1}^{g-1}\Gamma_{rs}(k)\Bigr]+O\bigl(\varepsilon_m m^{-3/2}\bigr),
+\]
+where the constant in $O(\cdot)$ depends only on $(\eta,M,\delta,C_\psi,C_R)$.
+\end{Theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:rank-identity} and $|\Psi_s|\le1$, $|D_s|\le1$, $R_n^{(g)}-p_m=\sum_s\E[\Psi_sD_s\1_{G_m}]+O(\P(G_m^c))$, and $\P(G_m^c)$ is exponentially small by Lemma~\ref{lem:conc}.
+
+\emph{The smooth part.} Taylor's formula at $\pi$ gives, on $G_m$, $\psi_s(N/m)=\psi_s(\pi)+m^{-1}\nabla\psi_s(\pi)\cdot Z+\frac12m^{-2}Z^\top\nabla^2\psi_s(\pi)Z+\varrho_s$ with $|\varrho_s|\le C_\psi|Z|^3m^{-3}$. The polynomial part is bounded on all of the occupation simplex because $|Z_s|\le m$, so it may be integrated against $D_s$ without the indicator at the cost of $O(\P(G_m^c))$. Its constant term integrates to zero; its linear term gives $m^{-1}\sum_r\partial_r\psi_s(\pi)\E[Z_rD_s]$, which by Lemma~\ref{lem:cov} equals the stated main term up to $O(m^{-2})$; its quadratic term is $O(m^{-2})$ by Lemma~\ref{lem:triple}. The cubic remainder contributes at most $C_\psi\E|Z|^3m^{-3}=O(m^{-3/2})$ by Lemma~\ref{lem:conc}.
+
+\emph{The irregular part.} Fix a lattice point $N^\circ\in G_m$ with $|N^\circ-m\pi|_1\le M$. Any $N\in G_m$ is joined to $N^\circ$ by at most $|N-N^\circ|_1$ transfers $e_r-e_u$ that stay in $G_m$ (move one coordinate at a time towards its target). Hence $|\rho_s(N)-\rho_s(N^\circ)|\le C_R\varepsilon_mm^{-2}|N-N^\circ|_1$ and
+\[
+\bigl|\E[\rho_s(N)D_s\1_{G_m}]\bigr|\le|\rho_s(N^\circ)|\,|\E[D_s\1_{G_m}]|+C_R\varepsilon_mm^{-2}\bigl(\E|Z|_1+M\bigr).
+\]
+The first term is $O(\P(G_m^c))$ because $\E D_s=0$, so $|\E[D_s\1_{G_m}]|\le\P(G_m^c)$, and $|\rho_s|\le1+C_\psi$; the second is $O(\varepsilon_mm^{-3/2})$ by Lemma~\ref{lem:conc}.
+\end{proof}
+
+\subsection{Identification of the Coefficient}
+
+In the cases treated below, $\psi_s(x)=w_s(v^\ast(x))$, where $v^\ast(x)$ is the level at which a stationary-looking sample with state frequencies $x$ has exceedance proportion $p_m$:
+\begin{equation}\label{eq:vstar}
+\sum_rx_rw_r(v^\ast(x))=p_m .
+\end{equation}
+Implicit differentiation gives $\partial_r\psi_s(\pi)=-g_s(q)w_r(q)/f(q)$, where $q=v^\ast(\pi)$ is the upper $p_m$-quantile of the marginal law and $f=\sum_r\pi_rg_r$. Put $d_s=\pi_sg_s(q)/f(q)=\P(H_0=s\mid S_0=q)$ and $\mathbf w=(w_r(q))_r$. Since $\P(S_k>q\mid S_0=q)=\mathbf d^\top T^k\mathbf w$ and $\pi^\top\mathbf w=p_m$,
+\begin{align}
+-\sum_{r,s}\partial_r\psi_s(\pi)\Gamma_{sr}(k)&=\mathbf d^\top(T^k-\Pi)\mathbf w=c_k(p_m),\label{eq:ck}\\
+-\sum_{r,s}\partial_r\psi_s(\pi)\Gamma_{rs}(k)&=\mathbf d^\top(\widetilde T^k-\Pi)\mathbf w=b_k(p_m).\label{eq:bk}
+\end{align}
+Summing over $k$, with $(T-\Pi)^k=T^k-\Pi$ for $k\ge1$,
+\begin{equation}\label{eq:resolvent}
+\Sigma_f=\mathbf d^\top(Z_T-I)\mathbf w,\qquad \Sigma_b=\mathbf d^\top(Z_{\widetilde T}-I)\mathbf w .
+\end{equation}
+The coefficients depend on the level only through $q$; since $|p_m-\alpha|\le 1/m$ and the series converge geometrically, replacing $p_m$ by $\alpha$ in $c_k,b_k$ changes the expansion by $O(m^{-2})$.
+
+\subsection{Ordered Supports}
+
+\begin{Theorem}[Ordered supports]\label{thm:ordered}
+Assume the Doeblin condition and that the emission laws $G_1,\dots,G_M$ are continuous with supports in pairwise disjoint intervals ordered as the states. Fix a state $a$ and a compact interval $\mathcal I$ inside $(\pi_>,\pi_>+\pi_a)$, where $\pi_>=\sum_{r>a}\pi_r$. Then, uniformly in $\alpha\in\mathcal I$ and $g\ge1$,
+\[
+R_n^{(g)}=p_m+\frac1m\Bigl[\Sigma_f(\alpha)+\sum_{k=1}^{g-1}b_k(\alpha)\Bigr]+O(m^{-3/2}),
+\]
+with $\Sigma_f(\alpha)=e_a^\top(Z_T-I)\mathbf w(\alpha)$, $b_k(\alpha)=e_a^\top(\widetilde T^k-\Pi)\mathbf w(\alpha)$ and $\mathbf w(\alpha)=(0,\dots,0,(\alpha-\pi_>)/\pi_a,1,\dots,1)$, the non-trivial entry being the $a$-th. For an independent test point the bracket is $\Sigma_f+\Sigma_b$.
+\end{Theorem}
+
+\begin{proof}
+Let $N_>=\sum_{r>a}N_r$. Choose $\delta$ so small that $N\in G_m$ implies $N_><\ell<N_>+N_a$ and $N_a\ge m\pi_a/2$ for all $\alpha\in\mathcal I$ and $m\ge m_\delta$. Then all scores of states above $a$ are among the $\ell$ largest, none below $a$ is, and the $N_a$ scores of state $a$ are exchangeable among themselves, so
+\[
+\Psi_s(N)=1\ \ (s>a),\qquad \Psi_s(N)=0\ \ (s<a),
+\]
+\[
+\Psi_a(N)=\frac{\ell-N_>}{N_a}=\psi_a(N/m),\qquad \psi_a(x)=\frac{p_m-x_>}{x_a}.
+\]
+Thus $\rho\equiv0$ on $G_m$ and Theorem~\ref{thm:reduction} applies with $\varepsilon_m=1$. Since $\partial_r\psi_a(\pi)=-w_r(\alpha)/\pi_a$ for $r\ge a$ and $0$ otherwise, the coefficient is given by~\eqref{eq:ck}--\eqref{eq:bk} with $\mathbf d=e_a$. For an independent test point, replace $H_\tau$ by an independent stationary state; the cross-covariances in Lemma~\ref{lem:cov} vanish and the main part becomes $-\sum_{k\ge1}[\Gamma_{sr}(k)+\Gamma_{rs}(k)]$.
+\end{proof}
+
+Explicit values of all constants follow from Lemmas~\ref{lem:cov}--\ref{lem:conc}; they are far too large to serve as finite-sample certificates (for the chain of Section~\ref{sec:numerics} they exceed $10^{10}$ at $m=1281$). The finite-sample tool is the exact algorithm of Section~\ref{sec:algorithm}, which computes $R_n^{(g)}$ without approximation.
+
+\subsection{Overlapping Emissions}\label{sec:overlap}
+
+When the emission laws overlap, several states compete for the same ranks and $\Psi_s$ is an integral of Poisson-binomial distribution functions. We assume:
+\begin{itemize}[leftmargin=3em]
+\item[(A1)] the Doeblin condition;
+\item[(A2)] each $G_s$ is absolutely continuous on $\mathbb R$ with density $g_s$; $\mathcal I\subset(0,1)$ is a compact interval and $V_0$ is a compact interval whose interior contains the upper quantiles $q_\alpha$ of all levels in a slightly larger compact interval $\mathcal I^+\supset\mathcal I$ (so that $p_m$ and the levels $\ell/(m-1)$ also qualify for large $m$); on $V_0$ each $g_s$ is twice continuously differentiable, $f\ge f_0>0$ and $\sum_r\pi_rw_r(1-w_r)\ge\kappa_0>0$.
+\end{itemize}
+Conditional independence of the scores given the whole hidden path is part of the model. Condition (A2) holds, for example, for regime-switching models with Gaussian or Student emissions of different scales.
+
+For an occupation vector $N$ and a state $s$ write $N'=N-e_s$, $Y(v)=\sum_r\mathrm{Bin}(N'_r,w_r(v))$ with independent components, $\mu(v)=\E Y(v)$, $\sigma^2(v)=\mathrm{Var}\,Y(v)$ and $\widehat g(v)=\sum_rN'_rg_r(v)=-\mu'(v)$. Adding one compared position in state $r$ changes $\Psi_s$ by
+\begin{equation}\label{eq:first-diff}
+\Delta_r\Psi_s(N)=-\int\P\bigl(Y(v)=\ell-1\bigr)\,w_r(v)\,g_s(v)\,dv ,
+\end{equation}
+because adding an independent Bernoulli variable with mean $w$ lowers $\P(Y\le\ell-1)$ by $w\,\P(Y=\ell-1)$.
+
+\begin{Lemma}[First differences]\label{lem:first-diff}
+Under (A1)--(A2) there are $\delta,C,m_0$ such that, for $m\ge m_0$, $\alpha\in\mathcal I$ and $N\in G_m$,
+\[
+\Delta_r\Psi_s(N)=-\frac1m\,\frac{g_s(v^\ast)\,w_r(v^\ast)}{f_x(v^\ast)}+R,\qquad |R|\le C\,\frac{\log m}{m^2},
+\]
+where $x=N/m$, $f_x=\sum_tx_tg_t$ and $v^\ast=v^\ast(x)$ solves~\eqref{eq:vstar}.
+\end{Lemma}
+
+\begin{proof}
+Choose $\delta$ so that, for $N\in G_m$, $\widehat g\ge mf_0/2$ and $\sigma^2\ge m\kappa_0/2$ on $V_0$, and the solution $v_\ell$ of $\mu(v_\ell)=\ell$ lies in the middle half of $V_0$. Constants $C$ below depend only on the data in (A1)--(A2) and may change from line to line. Write $\nabla$ for the backward difference in the integer argument, and $Y^{(t)}$ for $Y$ with one Bernoulli variable of type $t$ removed.
+
+\emph{Step 1 (exact identities).} Differentiating in the Bernoulli means, $\partial_w\P(X+B\le j)=-\P(X=j)$ and $\partial_w\P(X+B=j)=-\nabla\P(X=j)$ for an independent Bernoulli $B$ with mean $w$. Since $dw_t/dv=-g_t$,
+\begin{equation}\label{eq:dv}
+\frac{d}{dv}\P(Y\le j)=\sum_tN'_tg_t\,\P(Y^{(t)}=j),\qquad \frac{d}{dv}\P(Y=j)=\sum_tN'_tg_t\,\nabla\P(Y^{(t)}=j).
+\end{equation}
+Also $\P(Y=j)=\P(Y^{(t)}=j)-w_t\nabla\P(Y^{(t)}=j)$.
+
+\emph{Step 2 (Fourier bounds).} For a Poisson-binomial variable $X$ with variance $\sigma_X^2$, $|1-p+pe^{i\theta}|^2=1-2p(1-p)(1-\cos\theta)$ and $1-\cos\theta\ge2\theta^2/\pi^2$ on $[-\pi,\pi]$ give $|\E e^{i\theta X}|\le\exp(-2\sigma_X^2\theta^2/\pi^2)$. Since $\nabla^k$ multiplies the Fourier transform by $(1-e^{i\theta})^k$ and $|1-e^{i\theta}|\le|\theta|$, the inversion formula gives $\sup_j|\nabla^k\P(X=j)|\le C\sigma_X^{-k-1}$ for $k=0,1,2$. (Local limit theorems for Poisson-binomial variables~\cite{jongpreechaharn2024,auld2024} give finer statements; these crude bounds suffice.) Removing one or two Bernoulli variables changes $\sigma^2$ by at most $1/2$.
+
+\emph{Step 3 (localisation).} Let $\eta_m=C_1\sqrt{\log m/m}$ and $V_1=[v_\ell-\eta_m,v_\ell+\eta_m]$. On $V_0\setminus V_1$, $|\mu(v)-\ell|\ge mf_0\eta_m/2$, and outside $V_0$ the distance is larger by monotonicity of $\mu$. Hoeffding's inequality~\cite{hoeffding1963} gives $\P(Y^{(\cdot)}(v)\in\{\ell-3,\dots,\ell\})\le m^{-10}$ off $V_1$ for $C_1$ large. Since $\int g_t=1$, every integral below may be restricted to $V_1$ at a cost $O(m^{-9})$. On $V_1$, $\int_{V_1}\P(Y=j)\,dv\le C m^{-1/2}\eta_m$.
+
+\emph{Step 4 (integration by parts).} Let $h\in C^1(V_0)$ and $|j-\ell|\le2$. By~\eqref{eq:dv} and Step~2, $\nabla\P(Y=j)=\widehat g^{-1}\frac{d}{dv}\P(Y=j)+O(m^{-3/2})$ on $V_0$. Take $\chi\in C^1$ equal to $1$ on $V_1$, supported in the interval $V_2$ of half-length $2\eta_m$, with $|\chi'|\le2/\eta_m$. Integrating by parts,
+\[
+\int h\,\nabla\P(Y=j)\,dv=-\int\Bigl(\frac{h\chi}{\widehat g}\Bigr)'\P(Y=j)\,dv+O\bigl(m^{-3/2}\eta_m\bigr)+O(m^{-9}).
+\]
+The derivative of $h/\widehat g$ is $O\bigl((\|h\|_\infty+\|h'\|_\infty)/m\bigr)$, the term with $\chi'$ lives where $\P(Y=j)\le m^{-10}$, and Step~3 bounds the remaining integral. Hence
+\begin{equation}\label{eq:ibp}
+\Bigl|\int h\,\nabla\P(Y=j)\,dv\Bigr|\le C\bigl(\|h\|_\infty+\|h'\|_\infty\bigr)\frac{\sqrt{\log m}}{m^2}.
+\end{equation}
+
+\emph{Step 5 (mass and first moment).} Integrating the first identity in~\eqref{eq:dv} over $\mathbb R$ gives $\sum_tN'_t\int g_t\P(Y^{(t)}=\ell-1)\,dv=1$, because $\P(Y(v)\le\ell-1)$ increases from $0$ to $1$. Replacing $\P(Y^{(t)}=\ell-1)$ by $\P(Y=\ell-1)$ costs $w_t\nabla\P(Y^{(t)}=\ell-1)=w_t\nabla\P(Y=\ell-1)+O(m^{-3/2})$; by~\eqref{eq:ibp} with $h=g_tw_t$ and Step~3, summed over $N'_t\le m$,
+\[
+\int\widehat g(v)\,\P(Y(v)=\ell-1)\,dv=1+O\Bigl(\frac{\sqrt{\log m}}{m}\Bigr).
+\]
+The same replacement with $h=(v-v_\ell)g_tw_t$ shows $\int(v-v_\ell)\widehat g\,\P(Y=\ell-1)\,dv=\int_{V_2}(v-v_\ell)\,dF(v)+O(\sqrt{\log m}/m)$, with $F(v)=\P(Y(v)\le\ell-1)$. Write $\int_{V_2}(v-v_\ell)\,dF=\int_{v_\ell}^{b}(1-F)\,dv-\int_a^{v_\ell}F\,dv+O(m^{-9})$, $V_2=[a,b]$. The Berry--Esseen theorem for independent, non-identically distributed summands~\cite[Chapter~V]{petrov1975} gives $|F(v)-\Phi((\ell-\mu(v))/\sigma(v))|\le C/\sigma(v)\le Cm^{-1/2}$, which integrates to $O(\sqrt{\log m}/m)$ over $V_2$. In the Gaussian part substitute $u=(\mu(v)-\ell)/\sigma(v)$, which is $C^2$ in $v$ with $u'=-\widehat g/\sigma+O(m^{-1/2})$ of order $m^{1/2}$ and $u''=O(m^{1/2})$; the two half-integrals coincide for a linear $u$, and the curvature of $u$ changes their difference by $O(1/m)$. Hence
+\[
+\Bigl|\int(v-v_\ell)\,\widehat g(v)\,\P(Y(v)=\ell-1)\,dv\Bigr|\le C\frac{\sqrt{\log m}}{m},
+\]
+and, since $|v-v_\ell|\le2\eta_m$ on $V_2$ and the mass is bounded,
+\[
+\int(v-v_\ell)^2\,\widehat g(v)\,\P(Y(v)=\ell-1)\,dv\le C\frac{\log m}{m}.
+\]
+
+\emph{Step 6 (conclusion).} By~\eqref{eq:first-diff}, $\Delta_r\Psi_s(N)=-m^{-1}\int\Phi\,\widehat g\,\P(Y=\ell-1)\,dv$ with $\Phi=w_rg_s/(\widehat g/m)$, which is $C^2$ on $V_0$ with bounds independent of $m$. Expanding $\Phi$ to second order at $v_\ell$ and using Step~5 gives $\Delta_r\Psi_s(N)=-m^{-1}\Phi(v_\ell)+O(m^{-2}\log m)$. Finally $|\mu(v)-\sum_tN_tw_t(v)|\le1$, so $|v_\ell-v^\ast(x)|\le2/(mf_0)$, and $\widehat g/m=f_x+O(1/m)$.
+\end{proof}
+
+\begin{Theorem}[Overlapping emissions]\label{thm:overlap}
+Under (A1)--(A2), uniformly in $\alpha\in\mathcal I$ and $g\ge1$,
+\[
+R_n^{(g)}=p_m+\frac1m\Bigl[\Sigma_f(\alpha)+\sum_{k=1}^{g-1}b_k(\alpha)\Bigr]+O\Bigl(\frac{\log m}{m^{3/2}}\Bigr),
+\]
+with $\Sigma_f$ and $b_k$ given by~\eqref{eq:ck}--\eqref{eq:resolvent}. For an independent test point the bracket is $\Sigma_f+\Sigma_b$.
+\end{Theorem}
+
+\begin{proof}
+Let $\psi_s(x)=w_s(v^\ast(x))$; by (A2) and the implicit function theorem it is $C^3$ on $U_\delta$ with bounded derivatives, and $\partial_r\psi_s(x)=-g_s(v^\ast)w_r(v^\ast)/f_x(v^\ast)$. A transfer $N\mapsto N+e_r-e_u$ is the composition of removing a position in state $u$ and adding one in state $r$, so by Lemma~\ref{lem:first-diff} (applied with $m-1$ positions) it changes $\Psi_s$ by $-m^{-1}g_s(w_r-w_u)/f_x+O(m^{-2}\log m)$, evaluated at $v^\ast(x)$. Taylor's formula shows that it changes $\psi_s(N/m)$ by $m^{-1}(\partial_r-\partial_u)\psi_s(x)+O(m^{-2})$, which is the same leading term. Hence $\Psi$ is regular with rate $\varepsilon_m=\log m$, and Theorem~\ref{thm:reduction} together with~\eqref{eq:ck}--\eqref{eq:bk} gives the result.
+\end{proof}
+
+The rate is not optimal: the exact computations of Section~\ref{sec:numerics} show $m^2$ times the error of Lemma~\ref{lem:first-diff} converging to a constant, which suggests that the logarithm is an artefact of the localisation.
+
+\subsection{Consequences}\label{sec:consequences}
+
+\begin{Corollary}[Two mechanisms]\label{cor:mechanisms}
+Under the assumptions of Theorem~\ref{thm:ordered} or Theorem~\ref{thm:overlap}, let $W_n=\overline F(\widehat q)$ be the probability that an independent stationary score exceeds the calibrated threshold, so that $\E W_n$ is the miss probability of an independent test point. Write $A_n=\E W_n-p_m$ for the bias of the calibrated threshold and $B_n=R_n^{(1)}-\E W_n$ for the effect of adjacency. Then $A_n=(\Sigma_f+\Sigma_b)/m+O(m^{-3/2}\log m)$ and $B_n=-\Sigma_b/m+O(m^{-3/2}\log m)$. For a reversible chain $\Sigma_f=\Sigma_b$, and the adjacent test point removes exactly half of the first-order bias of the calibrated threshold.
+\end{Corollary}
+
+\begin{proof}
+Apply the theorems to the independent and to the adjacent test point and subtract. Reversibility gives $\widetilde T=T$, hence $b_k=c_k$.
+\end{proof}
+
+\begin{Corollary}[Gap]\label{cor:gap}
+Under the same assumptions, uniformly in $g$,
+\[
+R_n^{(g)}-R_n^{(1)}=\frac1m\sum_{k=1}^{g-1}b_k(\alpha)+O\Bigl(\frac{\log m}{m^{3/2}}\Bigr).
+\]
+ If $b_k(\alpha)\ge0$ for all $k$, the leading coefficient is non-decreasing in $g$ and increases from $\Sigma_f$ to $\Sigma_f+\Sigma_b$.
+\end{Corollary}
+
+\begin{Proposition}[Orientation]\label{prop:orientation}
+Let $C$ be the cyclic permutation $i\mapsto i+1$ on three states and $T=\varepsilon I+(1-\varepsilon)C$, $0\le\varepsilon<1$. Then $\pi$ is uniform and
+\[
+Z_T-I=\tfrac13\bigl[(\theta-2)I+C+(1-\theta)C^2\bigr],\qquad \theta=(1-\varepsilon)^{-1}.
+\]
+With ordered supports and the middle state active, $\mathbf w=(0,w,1)$ with $w\in(0,1)$, and
+\[
+\Sigma_f=\tfrac13\bigl[(\theta-2)w+1\bigr],\qquad \Sigma_b=\tfrac13\bigl[(\theta-2)w+1-\theta\bigr].
+\]
+For $\varepsilon=1/2$, $\Sigma_f=1/3=-\Sigma_b$ for every $\alpha\in(1/3,2/3)$. The time-reversed chain $\widetilde T=T^\top$ has the same invariant law, the same law of the occupation numbers of every window and the same autocovariances of every exceedance indicator, and its coefficients are exchanged: $\widetilde\Sigma_f=\Sigma_b$.
+\end{Proposition}
+
+\begin{proof}
+With $C^3=I$ and $\Pi=\tfrac13(I+C+C^2)$, direct multiplication verifies $(I-T+\Pi)(I+R)=I$ for the stated matrix $R$. The rows $e_a^\top I$, $e_a^\top C$, $e_a^\top C^2$ pick $w_a$, $w_{a+1}=1$ and $w_{a-1}=0$, and $T^\top=\varepsilon I+(1-\varepsilon)C^2$ exchanges $C$ and $C^2$. Reversal preserves the law of the multiset of states in a window and the joint law of $(S_0,S_k)$ up to exchanging its arguments, which leaves the covariance of two indicators of the same event unchanged.
+\end{proof}
+
+\subsection{Extreme Levels}\label{sec:extremes}
+
+The expansions above hold for $\alpha$ in a fixed compact interval. The size of the coefficient as $\alpha$ decreases still shows which kind of dependence makes rare joint events hard to cover. The relative excess of the miss probability is approximately $\Sigma_f(\alpha)/(m\alpha)$.
+
+\begin{Proposition}[Tail-dominant hidden state]\label{prop:tail}
+In the hidden Markov model with a finite irreducible aperiodic chain, suppose that a state $a$ dominates the upper tail: $w_r(v)/w_a(v)\to0$ and $g_r(v)/g_a(v)\to0$ as $v\to\infty$ for $r\ne a$. Then
+\[
+\lim_{\alpha\downarrow0}\frac{\Sigma_f(\alpha)}{\alpha}=\lim_{\alpha\downarrow0}\frac{\Sigma_b(\alpha)}{\alpha}=\frac{(Z_T-I)_{aa}}{\pi_a}.
+\]
+\end{Proposition}
+
+\begin{proof}
+With $q=q_\alpha$, $\alpha=\sum_r\pi_rw_r(q)\sim\pi_aw_a(q)$, so $\mathbf w(\alpha)/\alpha\to e_a/\pi_a$, and $\mathbf d(\alpha)\to e_a$. Insert into~\eqref{eq:resolvent}. For the reversed chain, $(\widetilde T^k)_{aa}=(T^k)_{aa}$, so the diagonal entries of $Z_T$ and $Z_{\widetilde T}$ coincide.
+\end{proof}
+
+For the symmetric two-state chain with stay probability $p$, $(Z_T-I)_{aa}/\pi_a=\lambda/(1-\lambda)$ with $\lambda=2p-1$; the limit is $4$ for $p=0.9$ and $49$ for $p=0.99$. In this regime the relative excess is of order $\lambda/((1-\lambda)m\alpha)$: the boundary effect is the mean excess number of further visits to the extreme regime.
+
+\begin{Proposition}[Gaussian autoregression]\label{prop:ar}
+Let $S_{t+1}=\phi S_t+\sqrt{1-\phi^2}\,\varepsilon_{t+1}$ with $\varepsilon_t$ independent standard normal and $0<\phi<1$. Then
+\[
+c_k(\alpha)=\overline\Phi\Bigl(q_\alpha\sqrt{\tfrac{1-\phi^k}{1+\phi^k}}\Bigr)-\alpha>0\quad(0<\alpha<1/2),\qquad \lim_{\alpha\downarrow0}\frac{\Sigma_f(\alpha)}{\alpha}=\infty .
+\]
+\end{Proposition}
+
+\begin{proof}
+Given $S_0=q$, $S_k\sim N(\phi^kq,1-\phi^{2k})$, so $\P(S_k>q\mid S_0=q)=\overline\Phi(q(1-\phi^k)/\sqrt{1-\phi^{2k}})$, which is the stated expression. For $q>0$ the argument is smaller than $q$, so $c_k>0$. Mills' ratio gives $\overline\Phi(\beta q)/\overline\Phi(q)\sim\beta^{-1}\exp\{(1-\beta^2)q^2/2\}\to\infty$ for $0<\beta<1$, hence $c_1(\alpha)/\alpha\to\infty$, and all terms are positive.
+\end{proof}
+
+The bivariate score $\max(X_{1,t},X_{2,t})$ of a Gaussian vector autoregression behaves in the same way numerically (Section~\ref{sec:numerics}). A Gaussian process has asymptotically independent extremes, yet the persistence of its level makes the boundary sum decay more slowly than $\alpha$. A regime-switching process has dependent extremes through the hidden state, yet its boundary sum is proportional to $\alpha$. The relevant quantity for coverage is neither the extremal index~\cite{leadbetter1983} nor the tail dependence coefficient: it is the conditional exceedance profile at the threshold.
